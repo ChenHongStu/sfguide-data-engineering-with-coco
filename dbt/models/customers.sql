@@ -6,9 +6,7 @@ SELECT
     c_acctbal                               AS account_balance,
     c_mktsegment                            AS market_segment,
     n.n_name                                AS nation,
-    r.r_name                                AS region,
-    1 as haha,
-    1 as mama
+    r.r_name                                AS region
 FROM {{ source('tpch', 'customer') }} c
 LEFT JOIN {{ source('tpch', 'nation') }} n ON c.c_nationkey = n.n_nationkey
 LEFT JOIN {{ source('tpch', 'region') }} r ON n.n_regionkey = r.r_regionkey
